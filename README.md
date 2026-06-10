@@ -8,3 +8,17 @@ An AI-powered tool for generating e-commerce product descriptions.
 - Next.js
 - Supabase
 - Gemini API
+
+## Screenshots
+
+(Add screenshots here)
+
+## Installation
+
+npm install
+npm run dev
+
+## Future Improvements
+
+- Multi-language support
+- Advanced SEO optimization
