@@ -10,27 +10,32 @@ export default function Home() {
 
       <Hero />
 
-      <main className="max-w-6xl mx-auto px-4 py-12">
+      <main className="max-w-6xl mx-auto px-4 py-16">
 
-        <h2 className="text-3xl font-bold text-center mb-8">
+        <h2 className="text-4xl font-bold text-center text-green-700 mb-4">
           Core Features
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+          A smart AI-powered solution designed to help food processing
+          businesses create engaging and professional product descriptions.
+        </p>
+
+        <div className="grid md:grid-cols-3 gap-8">
 
           <FeatureCard
-            title="Tone Selection"
-            description="Choose premium, traditional or health-focused style."
+            title="🤖 AI Content Generation"
+            description="Generate professional product descriptions instantly using AI."
           />
 
           <FeatureCard
-            title="Fast AI Copy"
-            description="Generate descriptions from product details."
+            title="🛒 E-Commerce Ready"
+            description="Optimized descriptions for Amazon, Flipkart and online marketplaces."
           />
 
           <FeatureCard
-            title="Edit and Reuse"
-            description="Modify generated descriptions before publishing."
+            title="🌾 Himalayan Food Products"
+            description="Designed specifically for millet snacks, pickles and traditional foods."
           />
 
         </div>
