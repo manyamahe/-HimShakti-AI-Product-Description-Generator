@@ -14,3 +14,24 @@ AI-powered product description generator built using Next.js.
 - Next.js
 - React
 - Tailwind CSS
+
+## Backend Setup
+
+### Install
+
+```bash
+cd backend
+npm install
+```
+
+### Run
+
+```bash
+npm run dev
+```
+
+Server runs on:
+
+```
+http://localhost:5000
+```

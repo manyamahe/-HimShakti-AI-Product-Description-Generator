@@ -7,7 +7,6 @@ const getAllSchemes = (req, res) => {
 
 // GET SCHEME BY ID
 const getSchemeById = (req, res) => {
-
     const id = Number(req.params.id);
 
     const scheme = schemes.find(item => item.id === id);
@@ -19,16 +18,21 @@ const getSchemeById = (req, res) => {
     }
 
     res.status(200).json(scheme);
-
 };
 
 // POST RECOMMENDATION
 const getRecommendation = (req, res) => {
-
     const { occupation } = req.body;
 
-    const recommendation = schemes.find(item =>
-        item.occupation.toLowerCase() === occupation.toLowerCase()
+    // Validation
+    if (!occupation) {
+        return res.status(400).json({
+            message: "Occupation is required"
+        });
+    }
+
+    const recommendation = schemes.find(
+        item => item.occupation.toLowerCase() === occupation.toLowerCase()
     );
 
     if (!recommendation) {
@@ -38,7 +42,6 @@ const getRecommendation = (req, res) => {
     }
 
     res.status(200).json(recommendation);
-
 };
 
 module.exports = {

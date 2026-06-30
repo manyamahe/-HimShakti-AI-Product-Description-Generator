@@ -7,10 +7,9 @@ const getProfiles = (req, res) => {
 
 // CREATE PROFILE
 const createProfile = (req, res) => {
-
     const { name, occupation, district, age } = req.body;
 
-    if (!name || !occupation || !district || !age) {
+    if (!name || !occupation || !district || age === undefined) {
         return res.status(400).json({
             message: "All fields are required"
         });
@@ -31,7 +30,6 @@ const createProfile = (req, res) => {
 
 // UPDATE PROFILE
 const updateProfile = (req, res) => {
-
     const id = Number(req.params.id);
 
     const profile = profiles.find(p => p.id === id);
@@ -42,17 +40,16 @@ const updateProfile = (req, res) => {
         });
     }
 
-    profile.name = req.body.name || profile.name;
-    profile.occupation = req.body.occupation || profile.occupation;
-    profile.district = req.body.district || profile.district;
-    profile.age = req.body.age || profile.age;
+    profile.name = req.body.name ?? profile.name;
+    profile.occupation = req.body.occupation ?? profile.occupation;
+    profile.district = req.body.district ?? profile.district;
+    profile.age = req.body.age ?? profile.age;
 
     res.status(200).json(profile);
 };
 
 // DELETE PROFILE
 const deleteProfile = (req, res) => {
-
     const id = Number(req.params.id);
 
     const index = profiles.findIndex(p => p.id === id);
